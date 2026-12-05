@@ -440,11 +440,14 @@ smbclient //garfield.htb/SYSVOL -U 'j.arbuckle%Th1sD4mnC4t!@1978' -c 'recurse ON
 
 ### Hijacking the Target User's scriptPath Attribute
 
+<!--
 before set scripthPath for l.wilson:
 
 <img src='./imgs/before-set-scriptPath-object-on-lizwilson.png'>
 
 <br>
+-->
+
 
 I abused `j.arbuckle`'s `WriteProperty` permissions to update `scriptPath` attribute of **l.wilson**, so that it pointed to the newly uploaded `printerDetect.bat` file:
 
