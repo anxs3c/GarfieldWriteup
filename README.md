@@ -383,7 +383,7 @@ bloodyAD -u 'j.arbuckle' -p 'Th1sD4mnC4t!@1978' -d garfield.htb --host $target g
 
 ## Enumeration Results :
 
-The results revealed that `j.arbuckle had write permissions on the scriptPath attribute` of several user objects, including Guest, krbtgt_8245, Liz Wilson, and Liz Wilson ADM
+The results revealed that `j.arbuckle had write permissions on the scriptPath attribute` of several user objects
 
 This identified additional potential `ACL misconfigurations` that could be investigated for **privilege escalation** or **lateral movement**
 
@@ -395,11 +395,11 @@ I discovered that the **GARFIELD\IT Support group** had **RWXD permissions** on 
 
 `ACL abuse 2` (Active Directory Object ACL) (bloodyad)
 
-I identified that **j.arbuckle had WriteProperty permissions over the scriptPath attribute** of multiple user objects, including Liz Wilson ADM
+I identified that **j.arbuckle had WriteProperty permissions over the scriptPath attribute** of multiple user objects, including l.wilson
 
-since scriptPath is associated with user logon scripts, this represented a potential opportunity to investigate `logon script abuse`, particularly against the Liz Wilson ADM account
+since `scriptPath` is associated with user logon scripts, this represented a potential opportunity to investigate `logon script abuse`, particularly against the l.wilson account
 
-These two misconfigurations presented a clear attack path: uploading a malicious payload to the writable `SYSVOL\scripts` directory and modifying the `scriptPath` attribute of a privileged user like Liz Wilson ADM to execute it upon logon
+These two misconfigurations presented a clear attack path: uploading a malicious payload to the writable `SYSVOL\scripts` directory and modifying the `scriptPath` attribute of a privileged user l.wilson, to execute it upon logon
 
 <br>
 
